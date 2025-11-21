@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Quest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #8FD3FE, #FFE29F);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card {
+            max-width: 450px;
+            margin: auto;
+            border-radius: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn-custom {
+            font-size: 1.2rem;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="text-center py-4 bg-white shadow-sm">
+        <h1 class="text-primary fw-bold">English Quest</h1>
+        <p class="text-secondary">Responda e teste seu inglês!</p>
+    </header>
+
+    <main class="container flex-grow-1 py-4">
+
+      
+        <section id="startScreen" class="text-center">
+            <h2>Começar jogo</h2>
+            <button class="btn btn-primary btn-custom mt-3" onclick="startGame()">Iniciar</button>
+        </section>
+
+     
+        <section id="gameScreen" class="hidden">
+            <div class="card shadow p-4">
+                <h3 id="questionText" class="text-center"></h3>
+
+                <form id="answerForm" onsubmit="submitAnswer(event)">
+                    <input id="answerInput" type="text" class="form-control mt-3" placeholder="Digite sua resposta..." required>
+                    <button class="btn btn-success w-100 mt-3 btn-custom">Enviar</button>
+                </form>
+            </div>
+        </section>
+
+        
+        <section id="resultScreen" class="hidden text-center">
+            <div class="card shadow p-4">
+                <h2>Resultado</h2>
+                <p id="scoreText" class="fs-4"></p>
+                <button class="btn btn-secondary mt-3 btn-custom" onclick="restartGame()">Jogar novamente</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
